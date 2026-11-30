@@ -138,6 +138,31 @@
     margin-top: 14px;
   }
   .err { color: #c62828; font-size: .8rem; margin-top: 6px; display: none; }
+  #tickets { display: none; }
+  .t-title { font-size: 1.1rem; color: #1f3d2b; text-align: center; margin: 20px 0 4px; }
+  .ticket {
+    position: relative;
+    margin-top: 12px;
+    background: #0f3d2e;
+    color: #fff;
+    border-radius: 14px;
+    padding: 14px 18px;
+    border: 2px dashed #e8c34a;
+  }
+  .ticket .t-head { color: #ffd54f; font-weight: 800; letter-spacing: 1px; font-size: .95rem; }
+  .ticket .t-name { font-size: 1.15rem; font-weight: 700; margin: 4px 0; }
+  .ticket .t-meta { color: #cfe0d5; font-size: .85rem; }
+  .ticket .t-code { font-family: Consolas, monospace; font-size: 1.1rem; margin-top: 6px; color: #a5f3c0; }
+  .ticket .t-status {
+    position: absolute; top: 12px; right: 14px;
+    font-size: .68rem; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+  }
+  .paid-stamp { background: #14532d; color: #a5f3c0; border: 1px solid #a5f3c0; }
+  .venue-stamp { background: #7f1d1d; color: #fecaca; border: 1px solid #fecaca; }
+  .dl {
+    margin-top: 8px; font-size: .8rem; color: #ffd54f; cursor: pointer;
+    background: none; border: 1px solid #ffd54f; border-radius: 8px; padding: 4px 10px;
+  }
 </style>
 </head>
 <body>
@@ -156,6 +181,10 @@
     <label for="name">Your name *</label>
     <input type="text" id="name" placeholder="e.g. Prakash" required>
     <div class="err" id="errName">Please enter your name.</div>
+
+    <label for="phone">Your WhatsApp number *</label>
+    <input type="tel" id="phone" inputmode="numeric" placeholder="10-digit mobile number" required>
+    <div class="err" id="errPhone">Enter a valid 10-digit mobile number.</div>
 
     <label>Are you coming? *</label>
     <div class="radios">
@@ -185,11 +214,23 @@
     <button type="submit" class="btn">&#128172; Confirm on WhatsApp</button>
     <p class="note">Opens WhatsApp with your answers — just press send.</p>
   </form>
+
+  <div id="tickets">
+    <h2 class="t-title">Your tickets — tap "Save image" or screenshot each one</h2>
+    <div id="ticketList"></div>
+    <p class="note">The host will also confirm your tickets on WhatsApp after checking payment.</p>
+  </div>
 </div>
 
 <script>
 // >>> EDIT THIS: host's WhatsApp number with country code, digits only (e.g. India: 91XXXXXXXXXX)
 const HOST_NUMBER = "919380585879";
+
+function ticketCode() {
+  return "XMAS-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+}
+
+let lastCodes = [];
 
 function buildMessage() {
   const f = document.getElementById("rsvp");
@@ -199,19 +240,79 @@ function buildMessage() {
     "Christmas Party RSVP",
     "----------------------",
     "Name: " + document.getElementById("name").value.trim(),
+    "WhatsApp: " + document.getElementById("phone").value.trim(),
     "Coming? " + attend,
     "Guests: " + document.getElementById("guests").value,
     "Payment: " + paid,
+    "Tickets: " + lastCodes.join(", "),
   ].join("\n");
+}
+
+function drawTicket(code, name, i, n, paid) {
+  const c = document.createElement("canvas");
+  c.width = 640; c.height = 320;
+  const x = c.getContext("2d");
+  x.fillStyle = "#0f3d2e"; x.fillRect(0, 0, 640, 320);
+  x.strokeStyle = "#e8c34a"; x.setLineDash([10, 8]); x.lineWidth = 4;
+  x.strokeRect(10, 10, 620, 300); x.setLineDash([]);
+  x.fillStyle = "#c62828"; x.fillRect(10, 10, 620, 64);
+  x.textAlign = "center";
+  x.fillStyle = "#fff"; x.font = "bold 30px Arial";
+  x.fillText("CHRISTMAS PARTY", 320, 54);
+  x.font = "bold 22px Arial";
+  x.fillText(name, 320, 118);
+  x.font = "16px Arial"; x.fillStyle = "#cfe0d5";
+  x.fillText("20th December · The Gazebo Area, Clubhouse", 320, 150);
+  x.fillText("Ticket " + i + " of " + n, 320, 176);
+  x.font = "bold 30px monospace"; x.fillStyle = "#a5f3c0";
+  x.fillText(code, 320, 222);
+  x.font = "bold 16px Arial";
+  x.fillStyle = paid ? "#a5f3c0" : "#fecaca";
+  x.fillText(paid ? "PAID" : "PAY AT VENUE", 320, 266);
+  const a = document.createElement("a");
+  a.download = code + ".png";
+  a.href = c.toDataURL("image/png");
+  a.click();
+}
+
+function renderTickets(name, n, paid) {
+  const list = document.getElementById("ticketList");
+  list.innerHTML = "";
+  lastCodes.forEach((code, i) => {
+    const t = document.createElement("div");
+    t.className = "ticket";
+    const stamp = document.createElement("span");
+    stamp.className = "t-status " + (paid ? "paid-stamp" : "venue-stamp");
+    stamp.textContent = paid ? "PAID" : "AT VENUE";
+    t.appendChild(stamp);
+    ["t-head", "t-name", "t-meta", "t-code"].forEach(cls => t.appendChild(document.createElement("div")).className = cls);
+    t.children[1].textContent = "CHRISTMAS PARTY";
+    t.children[2].textContent = name;
+    t.children[3].textContent = "20th Dec · Gazebo Area, Clubhouse · Ticket " + (i + 1) + " of " + n;
+    t.children[4].textContent = code;
+    const b = document.createElement("button");
+    b.className = "dl"; b.type = "button"; b.textContent = "Save image";
+    b.addEventListener("click", () => drawTicket(code, name, i + 1, n, paid));
+    t.appendChild(b);
+    list.appendChild(t);
+  });
+  document.getElementById("tickets").style.display = "block";
 }
 
 document.getElementById("rsvp").addEventListener("submit", function (e) {
   e.preventDefault();
   const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.replace(/\D/g, "");
+  const n = Math.max(1, Math.min(20, parseInt(document.getElementById("guests").value, 10) || 1));
+  const paid = document.querySelector('input[name="paid"]:checked').value.indexOf("Yes") === 0;
   document.getElementById("errName").style.display = name ? "none" : "block";
-  if (!name) return;
+  document.getElementById("errPhone").style.display = phone.length === 10 ? "none" : "block";
+  if (!name || phone.length !== 10) return;
+  lastCodes = Array.from({ length: n }, ticketCode);
+  renderTickets(name, n, paid);
   const text = encodeURIComponent(buildMessage());
   window.open("https://wa.me/" + HOST_NUMBER + "?text=" + text, "_blank");
+  document.getElementById("tickets").scrollIntoView({ behavior: "smooth" });
 });
 </script>
 
