@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Party RSVP</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0f3d2e 0%, #14532d 45%, #7f1d1d 100%);
+    display: flex;
+    justify-content: center;
+    padding: 24px 12px;
+  }
+  .card {
+    background: #fffdf7;
+    width: 100%;
+    max-width: 460px;
+    border-radius: 18px;
+    padding: 28px 24px 24px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.4);
+    border-top: 8px solid #c62828;
+  }
+  h1 {
+    font-size: 1.5rem;
+    color: #b71c1c;
+    text-align: center;
+  }
+  .sub {
+    text-align: center;
+    color: #4b6b57;
+    font-size: .9rem;
+    margin: 6px 0 20px;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    font-size: .85rem;
+    color: #1f3d2b;
+    margin: 14px 0 6px;
+  }
+  input[type=text], input[type=number], select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #cfe0d5;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: #fff;
+    color: #222;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #c62828;
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  .radios { display: flex; gap: 8px; flex-wrap: wrap; }
+  .radios label {
+    margin: 0;
+    flex: 1;
+    min-width: 90px;
+    font-weight: 500;
+    text-align: center;
+    padding: 10px 6px;
+    border: 2px solid #cfe0d5;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #fff;
+  }
+  .radios input { display: none; }
+  .radios input:checked + span { font-weight: 700; }
+  .radios label:has(input:checked) {
+    border-color: #c62828;
+    background: #fdecec;
+    color: #b71c1c;
+  }
+  .btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: #fff;
+    background: #25d366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn.secondary {
+    background: #fff;
+    color: #1f3d2b;
+    border: 2px solid #cfe0d5;
+    margin-top: 10px;
+    font-size: .95rem;
+  }
+  .note {
+    text-align: center;
+    font-size: .78rem;
+    color: #7a8c80;
+    margin-top: 14px;
+  }
+  .err { color: #c62828; font-size: .8rem; margin-top: 6px; display: none; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>&#127876; Christmas Party RSVP &#127877;</h1>
+  <p class="sub">Let us know if you're coming — answers go straight to the host's WhatsApp.</p>
+
+  <form id="rsvp" novalidate>
+    <label for="name">Your name *</label>
+    <input type="text" id="name" placeholder="e.g. Prakash" required>
+    <div class="err" id="errName">Please enter your name.</div>
+
+    <label>Are you coming? *</label>
+    <div class="radios">
+      <label><input type="radio" name="attend" value="Yes, I'll be there!" checked><span>Yes</span></label>
+      <label><input type="radio" name="attend" value="Maybe"><span>Maybe</span></label>
+      <label><input type="radio" name="attend" value="Sorry, can't make it"><span>No</span></label>
+    </div>
+
+    <label for="guests">How many people (including you)?</label>
+    <input type="number" id="guests" min="1" max="20" value="1">
+
+    <label for="food">Food preference</label>
+    <select id="food">
+      <option value="No preference">No preference</option>
+      <option value="Veg">Veg</option>
+      <option value="Non-veg">Non-veg</option>
+      <option value="Both">Both</option>
+    </select>
+
+    <label for="drink">Drink preference</label>
+    <select id="drink">
+      <option value="No preference">No preference</option>
+      <option value="Soft drinks / juice">Soft drinks / juice</option>
+      <option value="Beer">Beer</option>
+      <option value="Wine">Wine</option>
+      <option value="Whiskey / spirits">Whiskey / spirits</option>
+    </select>
+
+    <label for="song">Song request (optional)</label>
+    <input type="text" id="song" placeholder="A song for the playlist">
+
+    <label for="msg">Allergies / message for the host (optional)</label>
+    <textarea id="msg" placeholder="Anything we should know?"></textarea>
+
+    <button type="submit" class="btn">&#128172; Send RSVP on WhatsApp</button>
+    <button type="button" class="btn secondary" id="copyBtn">Copy my answers</button>
+    <p class="note">Opens WhatsApp with your answers — just press send.</p>
+  </form>
+</div>
+
+<script>
+// >>> EDIT THIS: host's WhatsApp number with country code, digits only (e.g. India: 91XXXXXXXXXX)
+const HOST_NUMBER = "919380585879";
+
+function buildMessage() {
+  const f = document.getElementById("rsvp");
+  const attend = f.querySelector('input[name="attend"]:checked').value;
+  const lines = [
+    "Christmas Party RSVP",
+    "----------------------",
+    "Name: " + document.getElementById("name").value.trim(),
+    "Coming? " + attend,
+    "Guests: " + document.getElementById("guests").value,
+    "Food: " + document.getElementById("food").value,
+    "Drinks: " + document.getElementById("drink").value,
+  ];
+  const song = document.getElementById("song").value.trim();
+  const msg = document.getElementById("msg").value.trim();
+  if (song) lines.push("Song request: " + song);
+  if (msg) lines.push("Note: " + msg);
+  return lines.join("\n");
+}
+
+document.getElementById("rsvp").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const name = document.getElementById("name").value.trim();
+  document.getElementById("errName").style.display = name ? "none" : "block";
+  if (!name) return;
+  const text = encodeURIComponent(buildMessage());
+  window.open("https://wa.me/" + HOST_NUMBER + "?text=" + text, "_blank");
+});
+
+document.getElementById("copyBtn").addEventListener("click", function () {
+  const name = document.getElementById("name").value.trim();
+  document.getElementById("errName").style.display = name ? "none" : "block";
+  if (!name) return;
+  navigator.clipboard.writeText(buildMessage()).then(() => {
+    this.textContent = "Copied!";
+    setTimeout(() => (this.textContent = "Copy my answers"), 1500);
+  });
+});
+</script>
+
+</body>
+</html>
