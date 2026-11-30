@@ -55,6 +55,16 @@
   .pay .paytext { font-size: .88rem; color: #1f3d2b; line-height: 1.5; }
   .pay .paytext b { color: #14532d; }
   .pay a { color: #14532d; font-weight: 700; }
+  .paylink {
+    display: inline-block;
+    margin: 6px 0;
+    padding: 8px 14px;
+    background: #14532d;
+    color: #fff !important;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: .9rem;
+  }
   h1 {
     font-size: 1.5rem;
     color: #b71c1c;
@@ -200,8 +210,8 @@
       <img src="payment-qr.jpg" alt="UPI QR code — prakranj-1@oksbi">
       <div class="paytext">
         <b>Entry: ₹100 per child</b><br>
-        Scan to pay with any UPI app<br>
-        <a href="upi://pay?pa=prakranj-1%40oksbi&amp;pn=Prakash%20Ranjan&amp;cu=INR">prakranj-1@oksbi</a>
+        <a class="paylink" href="upi://pay?pa=prakranj-1%40oksbi&amp;pn=Prakash%20Ranjan&amp;cu=INR">Tap to pay directly</a><br>
+        or scan the QR · prakranj-1@oksbi
       </div>
     </div>
 
