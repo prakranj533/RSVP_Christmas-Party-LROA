@@ -241,6 +241,9 @@
 // >>> EDIT THIS: host's WhatsApp number with country code, digits only (e.g. India: 91XXXXXXXXXX)
 const HOST_NUMBER = "919036845979";
 
+// >>> Paste the Google Apps Script web app URL here to also log RSVPs to a Google Sheet
+const SHEET_URL = "";
+
 function ticketCode() {
   return "XMAS-" + Math.random().toString(36).slice(2, 7).toUpperCase();
 }
@@ -319,12 +322,26 @@ document.getElementById("rsvp").addEventListener("submit", function (e) {
   const name = document.getElementById("name").value.trim();
   const phone = document.getElementById("phone").value.replace(/\D/g, "");
   const n = Math.max(1, Math.min(20, parseInt(document.getElementById("guests").value, 10) || 1));
-  const paid = document.querySelector('input[name="paid"]:checked').value.indexOf("Yes") === 0;
+  const f = document.getElementById("rsvp");
+  const attend = f.querySelector('input[name="attend"]:checked').value;
+  const paid = f.querySelector('input[name="paid"]:checked').value.indexOf("Yes") === 0;
   document.getElementById("errName").style.display = name ? "none" : "block";
   document.getElementById("errPhone").style.display = phone.length === 10 ? "none" : "block";
   if (!name || phone.length !== 10) return;
   lastCodes = Array.from({ length: n }, ticketCode);
   renderTickets(name, n, paid);
+  if (SHEET_URL) {
+    fetch(SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({
+        name: name, phone: phone, attend: attend,
+        guests: n, paid: paid ? "Yes, paid via UPI" : "Will pay at the venue",
+        tickets: lastCodes.join(", ")
+      })
+    }).catch(() => {});
+  }
   const text = encodeURIComponent(buildMessage());
   window.open("https://wa.me/" + HOST_NUMBER + "?text=" + text, "_blank");
   document.getElementById("tickets").scrollIntoView({ behavior: "smooth" });
