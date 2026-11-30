@@ -23,6 +23,24 @@
     box-shadow: 0 12px 40px rgba(0,0,0,.4);
     border-top: 8px solid #c62828;
   }
+  .poster {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+    margin-bottom: 14px;
+  }
+  .details {
+    text-align: center;
+    background: #fdecec;
+    border: 2px dashed #c62828;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin: 12px 0 4px;
+    font-size: .95rem;
+    color: #7f1d1d;
+    line-height: 1.5;
+  }
+  .details b { color: #b71c1c; }
   h1 {
     font-size: 1.5rem;
     color: #b71c1c;
@@ -111,7 +129,13 @@
 <body>
 
 <div class="card">
-  <h1>&#127876; Christmas Party RSVP &#127877;</h1>
+  <img class="poster" src="christmas-party.jpg" alt="Christmas Party — 20th December, The Gazebo Area, Clubhouse">
+  <div class="details">
+    <b>20th December</b> · The Gazebo Area, Clubhouse<br>
+    Entry: <b>₹100 per child</b> (or child at heart)<br>
+    Fun, Music, Snacks &amp; Holiday Cheer!
+  </div>
+  <h1>RSVP Here</h1>
   <p class="sub">Let us know if you're coming — answers go straight to the host's WhatsApp.</p>
 
   <form id="rsvp" novalidate>
