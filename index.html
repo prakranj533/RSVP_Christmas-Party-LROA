@@ -215,7 +215,7 @@
       <img src="payment-qr.jpg" alt="UPI QR code — prakranj-1@oksbi">
       <div class="paytext">
         <b>Entry: ₹100 per child</b><br>
-        <a class="paylink" href="upi://pay?pa=prakranj-1%40oksbi&amp;pn=Prakash%20Ranjan&amp;cu=INR">Tap to pay directly</a><br>
+        <a class="paylink" id="paylink" href="upi://pay?pa=prakranj-1@oksbi&amp;pn=Prakash%20Ranjan&amp;cu=INR&amp;am=100&amp;tn=LROA%20Christmas%20Party%20Entry">Tap to pay ₹100</a><br>
         or scan the QR · prakranj-1@oksbi
       </div>
     </div>
@@ -316,6 +316,16 @@ function renderTickets(name, n, paid) {
   });
   document.getElementById("tickets").style.display = "block";
 }
+
+const payLink = document.getElementById("paylink");
+function updatePayLink() {
+  const n = Math.max(1, Math.min(20, parseInt(document.getElementById("guests").value, 10) || 1));
+  const amt = n * 100;
+  payLink.href = "upi://pay?pa=prakranj-1@oksbi&pn=Prakash%20Ranjan&cu=INR&am=" + amt + "&tn=LROA%20Christmas%20Party%20Entry";
+  payLink.textContent = "Tap to pay \u20B9" + amt;
+}
+document.getElementById("guests").addEventListener("input", updatePayLink);
+updatePayLink();
 
 document.getElementById("rsvp").addEventListener("submit", function (e) {
   e.preventDefault();
