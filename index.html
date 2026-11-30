@@ -176,31 +176,13 @@
       </div>
     </div>
 
-    <label for="food">Food preference</label>
-    <select id="food">
-      <option value="No preference">No preference</option>
-      <option value="Veg">Veg</option>
-      <option value="Non-veg">Non-veg</option>
-      <option value="Both">Both</option>
-    </select>
+    <label>Payment done? *</label>
+    <div class="radios">
+      <label><input type="radio" name="paid" value="Yes, paid via UPI" checked><span>Paid</span></label>
+      <label><input type="radio" name="paid" value="Will pay at the venue"><span>At venue</span></label>
+    </div>
 
-    <label for="drink">Drink preference</label>
-    <select id="drink">
-      <option value="No preference">No preference</option>
-      <option value="Soft drinks / juice">Soft drinks / juice</option>
-      <option value="Beer">Beer</option>
-      <option value="Wine">Wine</option>
-      <option value="Whiskey / spirits">Whiskey / spirits</option>
-    </select>
-
-    <label for="song">Song request (optional)</label>
-    <input type="text" id="song" placeholder="A song for the playlist">
-
-    <label for="msg">Allergies / message for the host (optional)</label>
-    <textarea id="msg" placeholder="Anything we should know?"></textarea>
-
-    <button type="submit" class="btn">&#128172; Send RSVP on WhatsApp</button>
-    <button type="button" class="btn secondary" id="copyBtn">Copy my answers</button>
+    <button type="submit" class="btn">&#128172; Confirm on WhatsApp</button>
     <p class="note">Opens WhatsApp with your answers — just press send.</p>
   </form>
 </div>
@@ -212,20 +194,15 @@ const HOST_NUMBER = "919380585879";
 function buildMessage() {
   const f = document.getElementById("rsvp");
   const attend = f.querySelector('input[name="attend"]:checked').value;
-  const lines = [
+  const paid = f.querySelector('input[name="paid"]:checked').value;
+  return [
     "Christmas Party RSVP",
     "----------------------",
     "Name: " + document.getElementById("name").value.trim(),
     "Coming? " + attend,
     "Guests: " + document.getElementById("guests").value,
-    "Food: " + document.getElementById("food").value,
-    "Drinks: " + document.getElementById("drink").value,
-  ];
-  const song = document.getElementById("song").value.trim();
-  const msg = document.getElementById("msg").value.trim();
-  if (song) lines.push("Song request: " + song);
-  if (msg) lines.push("Note: " + msg);
-  return lines.join("\n");
+    "Payment: " + paid,
+  ].join("\n");
 }
 
 document.getElementById("rsvp").addEventListener("submit", function (e) {
@@ -235,16 +212,6 @@ document.getElementById("rsvp").addEventListener("submit", function (e) {
   if (!name) return;
   const text = encodeURIComponent(buildMessage());
   window.open("https://wa.me/" + HOST_NUMBER + "?text=" + text, "_blank");
-});
-
-document.getElementById("copyBtn").addEventListener("click", function () {
-  const name = document.getElementById("name").value.trim();
-  document.getElementById("errName").style.display = name ? "none" : "block";
-  if (!name) return;
-  navigator.clipboard.writeText(buildMessage()).then(() => {
-    this.textContent = "Copied!";
-    setTimeout(() => (this.textContent = "Copy my answers"), 1500);
-  });
 });
 </script>
 
