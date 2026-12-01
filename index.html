@@ -215,7 +215,9 @@
     <div class="pay">
       <img src="payment-qr.jpg" alt="UPI QR code — Lakedew Residency Owners Association">
       <div class="paytext">
-        <b>Entry: ₹100 per child</b><br>
+        <b>Entry: ₹100 per child — pay any amount you like</b><br>
+        <label for="amount" style="margin-top:8px">Your amount (₹)</label>
+        <input type="number" id="amount" min="1" max="100000" value="100" style="text-align:center">
         <a class="paylink" id="paylink" href="upi://pay?pa=LAKEDEWRESIDENCYOWNERS@icici&amp;pn=LAKEDEW%20RESIDENCY%20OWNERS%20ASSOCIATION&amp;cu=INR&amp;mc=5411&amp;am=100&amp;tn=LROA%20Christmas%20Party%20Entry">Tap to pay ₹100</a><br>
         or scan the QR · Lakedew Residency Owners Association
       </div>
@@ -263,6 +265,7 @@ function buildMessage() {
     "Coming? " + attend,
     "Guests: " + document.getElementById("guests").value,
     "Payment: " + paid,
+    "Amount: \u20B9" + currentAmount(),
     "Tickets: " + lastCodes.join(", "),
   ].join("\n");
 }
@@ -319,13 +322,15 @@ function renderTickets(name, n, paid) {
 }
 
 const payLink = document.getElementById("paylink");
+function currentAmount() {
+  return Math.max(1, Math.min(100000, parseInt(document.getElementById("amount").value, 10) || 100));
+}
 function updatePayLink() {
-  const n = Math.max(1, Math.min(20, parseInt(document.getElementById("guests").value, 10) || 1));
-  const amt = n * 100;
+  const amt = currentAmount();
   payLink.href = "upi://pay?pa=LAKEDEWRESIDENCYOWNERS@icici&pn=LAKEDEW%20RESIDENCY%20OWNERS%20ASSOCIATION&cu=INR&mc=5411&am=" + amt + "&tn=LROA%20Christmas%20Party%20Entry";
   payLink.textContent = "Tap to pay \u20B9" + amt;
 }
-document.getElementById("guests").addEventListener("input", updatePayLink);
+document.getElementById("amount").addEventListener("input", updatePayLink);
 updatePayLink();
 
 document.getElementById("rsvp").addEventListener("submit", function (e) {
@@ -348,7 +353,7 @@ document.getElementById("rsvp").addEventListener("submit", function (e) {
       headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({
         name: name, phone: phone, attend: attend,
-        guests: n, paid: paid ? "Yes, paid via UPI" : "Will pay at the venue",
+        guests: n, paid: (paid ? "Paid via UPI" : "Will pay at venue") + " (\u20B9" + currentAmount() + ")",
         tickets: lastCodes.join(", ")
       })
     }).catch(() => {});
