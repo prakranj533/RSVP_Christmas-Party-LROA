@@ -216,8 +216,8 @@
       <img src="payment-qr.jpg" alt="UPI QR code — Lakedew Residency Owners Association">
       <div class="paytext">
         <b>Entry: ₹100 per child</b><br>
-        Scan this QR with any UPI app to pay<br>
-        <b>Lakedew Residency Owners Association</b>
+        <a class="paylink" id="paylink" href="upi://pay?pa=LAKEDEWRESIDENCYOWNERS@icici&amp;pn=LAKEDEW%20RESIDENCY%20OWNERS%20ASSOCIATION&amp;cu=INR&amp;mc=5411&amp;am=100&amp;tn=LROA%20Christmas%20Party%20Entry">Tap to pay ₹100</a><br>
+        or scan the QR · Lakedew Residency Owners Association
       </div>
     </div>
 
@@ -317,6 +317,16 @@ function renderTickets(name, n, paid) {
   });
   document.getElementById("tickets").style.display = "block";
 }
+
+const payLink = document.getElementById("paylink");
+function updatePayLink() {
+  const n = Math.max(1, Math.min(20, parseInt(document.getElementById("guests").value, 10) || 1));
+  const amt = n * 100;
+  payLink.href = "upi://pay?pa=LAKEDEWRESIDENCYOWNERS@icici&pn=LAKEDEW%20RESIDENCY%20OWNERS%20ASSOCIATION&cu=INR&mc=5411&am=" + amt + "&tn=LROA%20Christmas%20Party%20Entry";
+  payLink.textContent = "Tap to pay \u20B9" + amt;
+}
+document.getElementById("guests").addEventListener("input", updatePayLink);
+updatePayLink();
 
 document.getElementById("rsvp").addEventListener("submit", function (e) {
   e.preventDefault();
