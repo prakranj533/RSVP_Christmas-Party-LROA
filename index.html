@@ -216,11 +216,11 @@
     <input type="number" id="guests" min="1" max="20" value="1">
 
     <div class="pay">
-      <img src="payment-qr.jpg" alt="UPI QR code — Careermaps">
+      <img src="payment-qr.jpg" alt="UPI QR code — prakranj-1@okicici">
       <div class="paytext">
         <b>Entry: ₹100 per child</b><br>
-        <button type="button" class="paylink" id="copyUpi">Copy UPI ID: 8971890397@okbizicici</button><br>
-        Paste it in your UPI app's "Pay to UPI ID" box, or scan the QR · Careermaps<br>
+        <button type="button" class="paylink" id="copyUpi">Copy UPI ID: prakranj-1@okicici</button><br>
+        Paste it in your UPI app's "Pay to UPI ID" box, or scan the QR · Prakash Ranjan<br>
         <i>On the same phone? Screenshot the QR, then use "scan from gallery" in your UPI app.</i>
       </div>
     </div>
@@ -324,9 +324,9 @@ function renderTickets(name, n, paid) {
 
 
 document.getElementById("copyUpi").addEventListener("click", function () {
-  navigator.clipboard.writeText("8971890397@okbizicici").then(() => {
+  navigator.clipboard.writeText("prakranj-1@okicici").then(() => {
     this.textContent = "Copied! Now paste in your UPI app";
-    setTimeout(() => (this.textContent = "Copy UPI ID: 8971890397@okbizicici"), 2000);
+    setTimeout(() => (this.textContent = "Copy UPI ID: prakranj-1@okicici"), 2000);
   });
 });
 
