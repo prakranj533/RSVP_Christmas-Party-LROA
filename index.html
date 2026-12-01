@@ -217,8 +217,8 @@
       <div class="paytext">
         <b>Entry: ₹100 per child — pay any amount you like</b><br>
         <label for="amount" style="margin-top:8px">Your amount (₹)</label>
-        <input type="number" id="amount" min="1" max="100000" value="100" style="text-align:center">
-        <a class="paylink" id="paylink" href="upi://pay?pa=LAKEDEWRESIDENCYOWNERS@icici&amp;pn=LAKEDEW%20RESIDENCY%20OWNERS%20ASSOCIATION&amp;cu=INR&amp;mc=5411&amp;am=100&amp;tn=LROA%20Christmas%20Party%20Entry">Tap to pay ₹100</a><br>
+        <input type="number" id="amount" min="1" max="100000" placeholder="e.g. 200" style="text-align:center">
+        <a class="paylink" id="paylink" href="upi://pay?pa=LAKEDEWRESIDENCYOWNERS@icici&amp;pn=LAKEDEW%20RESIDENCY%20OWNERS%20ASSOCIATION&amp;cu=INR&amp;mc=5411&amp;tn=LROA%20Christmas%20Party%20Entry">Tap to pay</a><br>
         or scan the QR · Lakedew Residency Owners Association
       </div>
     </div>
@@ -265,7 +265,7 @@ function buildMessage() {
     "Coming? " + attend,
     "Guests: " + document.getElementById("guests").value,
     "Payment: " + paid,
-    "Amount: \u20B9" + currentAmount(),
+    "Amount: " + (currentAmount() ? "\u20B9" + currentAmount() : "not entered"),
     "Tickets: " + lastCodes.join(", "),
   ].join("\n");
 }
@@ -321,17 +321,10 @@ function renderTickets(name, n, paid) {
   document.getElementById("tickets").style.display = "block";
 }
 
-const payLink = document.getElementById("paylink");
 function currentAmount() {
-  return Math.max(1, Math.min(100000, parseInt(document.getElementById("amount").value, 10) || 100));
+  const v = parseInt(document.getElementById("amount").value, 10);
+  return v > 0 ? v : null;
 }
-function updatePayLink() {
-  const amt = currentAmount();
-  payLink.href = "upi://pay?pa=LAKEDEWRESIDENCYOWNERS@icici&pn=LAKEDEW%20RESIDENCY%20OWNERS%20ASSOCIATION&cu=INR&mc=5411&am=" + amt + "&tn=LROA%20Christmas%20Party%20Entry";
-  payLink.textContent = "Tap to pay \u20B9" + amt;
-}
-document.getElementById("amount").addEventListener("input", updatePayLink);
-updatePayLink();
 
 document.getElementById("rsvp").addEventListener("submit", function (e) {
   e.preventDefault();
@@ -353,7 +346,7 @@ document.getElementById("rsvp").addEventListener("submit", function (e) {
       headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({
         name: name, phone: phone, attend: attend,
-        guests: n, paid: (paid ? "Paid via UPI" : "Will pay at venue") + " (\u20B9" + currentAmount() + ")",
+        guests: n, paid: (paid ? "Paid via UPI" : "Will pay at venue") + (currentAmount() ? " (\u20B9" + currentAmount() + ")" : ""),
         tickets: lastCodes.join(", ")
       })
     }).catch(() => {});
