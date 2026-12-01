@@ -215,9 +215,7 @@
     <div class="pay">
       <img src="payment-qr.jpg" alt="UPI QR code — Lakedew Residency Owners Association">
       <div class="paytext">
-        <b>Entry: ₹100 per child — pay any amount you like</b><br>
-        <label for="amount" style="margin-top:8px">Your amount (₹)</label>
-        <input type="number" id="amount" min="1" max="100000" placeholder="e.g. 200" style="text-align:center">
+        <b>Entry: ₹100 per child</b><br>
         <a class="paylink" id="paylink" href="upi://pay?pa=LAKEDEWRESIDENCYOWNERS@icici&amp;pn=LAKEDEW%20RESIDENCY%20OWNERS%20ASSOCIATION&amp;cu=INR&amp;mc=5411&amp;tn=LROA%20Christmas%20Party%20Entry">Tap to pay</a><br>
         or scan the QR · Lakedew Residency Owners Association
       </div>
@@ -265,7 +263,6 @@ function buildMessage() {
     "Coming? " + attend,
     "Guests: " + document.getElementById("guests").value,
     "Payment: " + paid,
-    "Amount: " + (currentAmount() ? "\u20B9" + currentAmount() : "not entered"),
     "Tickets: " + lastCodes.join(", "),
   ].join("\n");
 }
@@ -321,10 +318,6 @@ function renderTickets(name, n, paid) {
   document.getElementById("tickets").style.display = "block";
 }
 
-function currentAmount() {
-  const v = parseInt(document.getElementById("amount").value, 10);
-  return v > 0 ? v : null;
-}
 
 document.getElementById("rsvp").addEventListener("submit", function (e) {
   e.preventDefault();
@@ -346,7 +339,7 @@ document.getElementById("rsvp").addEventListener("submit", function (e) {
       headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({
         name: name, phone: phone, attend: attend,
-        guests: n, paid: (paid ? "Paid via UPI" : "Will pay at venue") + (currentAmount() ? " (\u20B9" + currentAmount() + ")" : ""),
+        guests: n, paid: paid ? "Paid via UPI" : "Will pay at venue",
         tickets: lastCodes.join(", ")
       })
     }).catch(() => {});
