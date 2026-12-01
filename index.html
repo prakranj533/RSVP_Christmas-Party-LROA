@@ -232,9 +232,6 @@
       <label><input type="radio" name="paid" value="Will pay at the venue"><span>At venue</span></label>
     </div>
 
-    <label for="utr">Payment reference / UTR number (optional — from your app's success screen)</label>
-    <input type="text" id="utr" placeholder="e.g. 433123456789">
-
     <button type="submit" class="btn">&#128172; Confirm on WhatsApp</button>
     <p class="note">Opens WhatsApp with your answers — just press send.</p>
   </form>
@@ -271,7 +268,6 @@ function buildMessage() {
     "Coming? " + attend,
     "Guests: " + document.getElementById("guests").value,
     "Payment: " + paid,
-    "UTR: " + (document.getElementById("utr").value.trim() || "not entered"),
     "Tickets: " + lastCodes.join(", "),
   ].join("\n");
 }
@@ -355,8 +351,7 @@ document.getElementById("rsvp").addEventListener("submit", function (e) {
       headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({
         name: name, phone: phone, attend: attend,
-        guests: n,
-        paid: (paid ? "Paid via UPI" : "Will pay at venue") + (document.getElementById("utr").value.trim() ? " (UTR: " + document.getElementById("utr").value.trim() + ")" : ""),
+        guests: n, paid: paid ? "Paid via UPI" : "Will pay at venue",
         tickets: lastCodes.join(", ")
       })
     }).catch(() => {});
