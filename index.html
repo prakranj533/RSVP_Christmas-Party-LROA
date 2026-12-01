@@ -221,7 +221,8 @@
         <b>Entry: ₹100 per child</b><br>
         <button type="button" class="paylink" id="copyUpi">Copy UPI ID: prakranj-1@okicici</button><br>
         Paste it in your UPI app's "Pay to UPI ID" box, or scan the QR · Prakash Ranjan<br>
-        <i>On the same phone? Screenshot the QR, then use "scan from gallery" in your UPI app.</i>
+        <i>On the same phone? Screenshot the QR, then use "scan from gallery" in your UPI app.</i><br>
+        <b>Important: write your name in the payment note/remarks!</b>
       </div>
     </div>
 
@@ -230,6 +231,9 @@
       <label><input type="radio" name="paid" value="Yes, paid via UPI" checked><span>Paid</span></label>
       <label><input type="radio" name="paid" value="Will pay at the venue"><span>At venue</span></label>
     </div>
+
+    <label for="utr">Payment reference / UTR number (optional — from your app's success screen)</label>
+    <input type="text" id="utr" placeholder="e.g. 433123456789">
 
     <button type="submit" class="btn">&#128172; Confirm on WhatsApp</button>
     <p class="note">Opens WhatsApp with your answers — just press send.</p>
@@ -267,6 +271,7 @@ function buildMessage() {
     "Coming? " + attend,
     "Guests: " + document.getElementById("guests").value,
     "Payment: " + paid,
+    "UTR: " + (document.getElementById("utr").value.trim() || "not entered"),
     "Tickets: " + lastCodes.join(", "),
   ].join("\n");
 }
@@ -350,7 +355,8 @@ document.getElementById("rsvp").addEventListener("submit", function (e) {
       headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({
         name: name, phone: phone, attend: attend,
-        guests: n, paid: paid ? "Paid via UPI" : "Will pay at venue",
+        guests: n,
+        paid: (paid ? "Paid via UPI" : "Will pay at venue") + (document.getElementById("utr").value.trim() ? " (UTR: " + document.getElementById("utr").value.trim() + ")" : ""),
         tickets: lastCodes.join(", ")
       })
     }).catch(() => {});
