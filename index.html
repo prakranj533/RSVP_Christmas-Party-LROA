@@ -51,7 +51,8 @@
     border: 2px dashed #1f7a3d;
     border-radius: 12px;
   }
-  .pay img { width: 110px; border-radius: 8px; }
+  .pay { flex-direction: column; text-align: center; }
+  .pay img { width: 200px; border-radius: 8px; }
   .pay .paytext { font-size: .88rem; color: #1f3d2b; line-height: 1.5; }
   .pay .paytext b { color: #14532d; }
   .pay a { color: #14532d; font-weight: 700; }
@@ -215,8 +216,8 @@
       <img src="payment-qr.jpg" alt="UPI QR code — prakranj-1@okicici">
       <div class="paytext">
         <b>Entry: ₹100 per child</b><br>
-        <a class="paylink" id="paylink" href="upi://pay?pa=prakranj-1@okicici&amp;pn=Prakash%20Ranjan&amp;cu=INR&amp;am=100&amp;tn=LROA%20Christmas%20Party%20Entry">Tap to pay ₹100</a><br>
-        or scan the QR · prakranj-1@okicici
+        Scan this QR with GPay / PhonePe / Paytm to pay<br>
+        <b>prakranj-1@okicici</b>
       </div>
     </div>
 
@@ -317,15 +318,6 @@ function renderTickets(name, n, paid) {
   document.getElementById("tickets").style.display = "block";
 }
 
-const payLink = document.getElementById("paylink");
-function updatePayLink() {
-  const n = Math.max(1, Math.min(20, parseInt(document.getElementById("guests").value, 10) || 1));
-  const amt = n * 100;
-  payLink.href = "upi://pay?pa=prakranj-1@okicici&pn=Prakash%20Ranjan&cu=INR&am=" + amt + "&tn=LROA%20Christmas%20Party%20Entry";
-  payLink.textContent = "Tap to pay \u20B9" + amt;
-}
-document.getElementById("guests").addEventListener("input", updatePayLink);
-updatePayLink();
 
 document.getElementById("rsvp").addEventListener("submit", function (e) {
   e.preventDefault();
