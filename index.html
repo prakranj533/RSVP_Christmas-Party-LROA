@@ -62,9 +62,12 @@
     padding: 8px 14px;
     background: #14532d;
     color: #fff !important;
+    border: none;
     border-radius: 8px;
     text-decoration: none;
-    font-size: .9rem;
+    font-size: .85rem;
+    font-family: inherit;
+    cursor: pointer;
   }
   h1 {
     font-size: 1.5rem;
@@ -216,9 +219,9 @@
       <img src="payment-qr.jpg" alt="UPI QR code — Careermaps">
       <div class="paytext">
         <b>Entry: ₹100 per child</b><br>
-        <a class="paylink" id="paylink" href="upi://pay?pa=8971890397@okbizicici&amp;pn=Careermaps&amp;cu=INR&amp;tn=LROA%20Christmas%20Party%20Entry">Tap to pay</a><br>
-        or scan the QR · Careermaps<br>
-        <i>On the same phone? Screenshot it, then use "scan from gallery" in your UPI app.</i>
+        <button type="button" class="paylink" id="copyUpi">Copy UPI ID: 8971890397@okbizicici</button><br>
+        Paste it in your UPI app's "Pay to UPI ID" box, or scan the QR · Careermaps<br>
+        <i>On the same phone? Screenshot the QR, then use "scan from gallery" in your UPI app.</i>
       </div>
     </div>
 
@@ -319,6 +322,13 @@ function renderTickets(name, n, paid) {
   document.getElementById("tickets").style.display = "block";
 }
 
+
+document.getElementById("copyUpi").addEventListener("click", function () {
+  navigator.clipboard.writeText("8971890397@okbizicici").then(() => {
+    this.textContent = "Copied! Now paste in your UPI app";
+    setTimeout(() => (this.textContent = "Copy UPI ID: 8971890397@okbizicici"), 2000);
+  });
+});
 
 document.getElementById("rsvp").addEventListener("submit", function (e) {
   e.preventDefault();
